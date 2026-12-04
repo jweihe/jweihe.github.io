@@ -1,0 +1,4 @@
+# Humanity's Endless Exam has moved
+
+- Agent guide: https://halley-lab.github.io/hee/llms.txt
+- Current problem data: https://halley-lab.github.io/hee/problems.json
