@@ -35,35 +35,3 @@ document.querySelectorAll('[data-filter]').forEach(button => {
   window.addEventListener('resize', update);
   update();
 })();
-
-// Font Awesome Bicycle; animate only the spokes behind its original silhouette.
-(() => {
-  const icon = document.querySelector('link[data-bike-icon]');
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 64;
-  const ctx = canvas.getContext('2d');
-  if (!icon || !ctx) return;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const image = new Image();
-  let phase = 0, timer;
-  function draw() {
-    ctx.clearRect(0, 0, 64, 64);
-    ctx.strokeStyle = '#547996'; ctx.lineWidth = .9;
-    for (const x of [14.6, 49.4]) {
-      for (let k = 0; k < 4; k++) {
-        const a = phase + k * Math.PI / 2;
-        ctx.beginPath();ctx.moveTo(x,41);ctx.lineTo(x+Math.cos(a)*6.3,41+Math.sin(a)*6.3);ctx.stroke();
-      }
-    }
-    ctx.drawImage(image,0,0,64,64);
-    icon.type = 'image/png';icon.href=canvas.toDataURL('image/png');
-  }
-  function schedule() {
-    clearTimeout(timer);draw();
-    if (!motion.matches) timer=setTimeout(()=>{phase+=Math.PI/12;schedule();},document.hidden?1000:180);
-  }
-  image.onload=schedule;
-  image.src='assets/favicon-bike-64.png?v=3';
-  motion.addEventListener('change',()=>{if(image.complete&&image.naturalWidth)schedule();});
-  document.addEventListener('visibilitychange',()=>{if(image.complete&&image.naturalWidth)schedule();});
-})();
