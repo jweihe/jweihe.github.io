@@ -36,8 +36,8 @@ nav a{color:var(--muted)}
 .agi-note{font-size:12px}
 
 .main-content{min-width:0}
-section{margin-bottom:46px;scroll-margin-top:0}
-.section-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:18px}
+section{margin-bottom:36px;scroll-margin-top:0}
+.section-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:13px}
 .section-top h2::before{content:'';display:inline-block;width:3px;height:13px;border-radius:2px;background:var(--accent);opacity:.72;margin-right:9px;vertical-align:-1px}
 .section-top>a,.section-note{font-size:13.5px;color:var(--muted)}
 .section-nav{flex-wrap:wrap;gap:7px;margin-bottom:30px}
@@ -52,11 +52,11 @@ section{margin-bottom:46px;scroll-margin-top:0}
 .collaboration strong{color:var(--ink);font-weight:600}
 .collaboration a{font-weight:600;white-space:nowrap}
 
-.news-list{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.6}
-.news-list li{position:relative;display:grid;grid-template-columns:68px minmax(0,1fr);gap:14px;padding-left:15px;margin:12px 0}
-.news-list li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--line)}
+.news-list{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.55}
+.news-list li{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding-left:14px;margin:8px 0}
+.news-list li::before{content:'';position:absolute;left:0;top:8px;width:4.5px;height:4.5px;border-radius:50%;background:var(--line)}
 .news-list li:first-child::before{background:var(--accent)}
-.news-list time{font:11px/1.7 'Ubuntu Mono',monospace;color:var(--muted);padding-top:3px}
+.news-list time{font:10.5px/1.6 'Ubuntu Mono',monospace;color:var(--muted);padding-top:2px}
 .news-list p{margin:0}
 .news-list strong{font-weight:600}
 .news-tag{display:inline-block;font:9.5px/1.4 'Ubuntu Mono',monospace;color:var(--accent);background:var(--accent-soft);padding:1.5px 5px;border-radius:3px;margin-right:6px;vertical-align:1px}
@@ -98,12 +98,27 @@ section{margin-bottom:46px;scroll-margin-top:0}
 .paper-thumb:hover{border-color:var(--accent)}
 .paper-thumb img{width:100%;height:60px;object-fit:contain}
 .paper-drawer .paper-summary{font-size:13.5px;line-height:1.52;color:var(--ink-2);margin:8px 0 2px}
-.pin-badge,.citation-badge,.star-badge,.inline-stars,.award-tag{display:inline-flex;align-items:center;gap:3.5px;border:1px solid var(--warm-line);border-radius:4px;background:var(--warm-soft);color:var(--warm);padding:2px 5.5px;font:10px/1.35 'Ubuntu Mono',monospace;white-space:nowrap}
-.citation-badge svg,.star-badge svg{width:12px;height:12px;fill:currentColor;flex:none}
+.paper-pinned{display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px;align-items:center;padding:11px 13px;margin:0 0 8px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 2px #1f293305;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.paper-pinned::after{display:none}
+.paper-pinned+.paper-row:not(.paper-pinned){margin-top:4px}
+.pinned-thumb{display:block;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px;overflow:hidden;transition:border-color .2s ease}
+.pinned-thumb img{width:100%;height:64px;object-fit:contain;transition:transform .24s cubic-bezier(.22,1,.36,1)}
+.pinned-body{min-width:0}
+.pinned-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:4px}
+.pinned-body h3{font-size:15px;font-weight:600;line-height:1.35;margin:0 0 3px}
+.pinned-body h3 a{color:var(--ink);transition:color .18s ease}
+.pinned-body h3 a:hover{color:var(--accent);text-decoration:none}
+.pinned-summary{font-size:13px;line-height:1.48;color:var(--ink-2);margin:0 0 4px}
+.pin-badge,.citation-badge,.star-badge,.inline-stars,.award-tag{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--warm-line);border-radius:4px;background:var(--warm-soft);color:var(--warm);padding:1.5px 5.5px;font:9.5px/1.35 'Ubuntu Mono',monospace;white-space:nowrap}
+.citation-badge:hover,.star-badge:hover{text-decoration:none;border-color:#d8c298}
+.citation-badge svg,.star-badge svg{width:11px;height:11px;fill:currentColor;flex:none}
 .inline-stars{font-size:10.5px;padding:1.5px 5px;vertical-align:1px}
 .inline-stars svg{width:12px;height:12px;fill:currentColor}
 @media(hover:hover){
   .paper-row:hover,.paper-row:focus-within{background:var(--card);border-color:var(--line);box-shadow:var(--shadow)}
+  .paper-pinned:hover,.paper-pinned:focus-within{transform:translateY(-1.5px);border-color:#d0dbe6}
+  .paper-pinned:hover .pinned-thumb img{transform:scale(1.03)}
+  .paper-pinned:hover .pinned-body h3 a{color:var(--accent)}
   .paper-row:hover::after,.paper-row:focus-within::after,.paper-row:has(+.paper-row:hover)::after{opacity:0}
   .paper-row:hover::before,.paper-row:focus-within::before{transform:scaleY(1);opacity:.9}
   .paper-row:hover .paper-head .venue,.paper-row:focus-within .paper-head .venue{background:var(--accent-soft);border-color:#c8daea}
@@ -112,38 +127,43 @@ section{margin-bottom:46px;scroll-margin-top:0}
   .paper-row:hover .paper-thumb,.paper-row:focus-within .paper-thumb{transform:scale(1)}
 }
 
-.education-item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:15px;padding:16px 0;border-bottom:1px solid var(--line)}
-.institution-logo{width:42px;height:42px;display:flex;align-items:center;justify-content:center;margin-top:2px;flex:none}
-.institution-logo img{width:42px;height:42px;object-fit:contain;border-radius:4px}
-.education-item h3{font-size:16px;line-height:1.4;margin:0 0 4px}
-.education-item p{font-size:14.5px;line-height:1.55;margin:3px 0}
-.education-item .education-detail{font-size:13.5px;line-height:1.55;color:var(--muted)}
-.education-dates{font:11px 'Ubuntu Mono',monospace;color:var(--muted);white-space:nowrap;display:inline-block;margin-left:8px}
+.education-item{display:grid;grid-template-columns:30px minmax(0,1fr);gap:11px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.education-item:last-child{border-bottom:0}
+.institution-logo{width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex:none}
+.institution-logo img{width:28px;height:28px;object-fit:contain;border-radius:4px}
+.edu-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+.education-item h3{font-size:14.5px;font-weight:600;line-height:1.35;margin:0}
+.education-item h3 a{color:var(--ink)}
+.education-item h3 a:hover{color:var(--accent)}
+.education-item .education-detail{font-size:13px;line-height:1.45;color:var(--muted);margin:2px 0 0}
+.education-dates{font:10.5px/1.4 'Ubuntu Mono',monospace;color:var(--muted);white-space:nowrap;flex-shrink:0}
 
-.internships{margin-top:20px}
-.internships h3{font-size:14px;font-weight:500;color:var(--muted);margin-bottom:8px}
-.experience-list{border-top:1px solid var(--line)}
-.experience-item{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.experience-item img{width:38px;max-height:22px;object-fit:contain}
-.experience-item p{margin:0;font-size:14.5px;line-height:1.45}
-.experience-item small{font-size:13.5px;color:var(--muted)}
+.internships{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.internships h3{font:500 11px/1.3 'Ubuntu Mono',monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 4px}
+.experience-list{border-top:0}
+.experience-item{display:grid;grid-template-columns:30px minmax(0,1fr);gap:11px;align-items:center;padding:6px 0;border-bottom:1px solid #f0f2f4}
+.experience-item:last-child{border-bottom:0}
+.experience-item img{width:26px;max-height:17px;object-fit:contain}
+.experience-item p{margin:0;font-size:13.5px;line-height:1.4}
+.experience-item small{font-size:12.5px;color:var(--muted)}
 
 .award-list{list-style:none;margin:0;padding:0}
-.award-list li{display:flex;justify-content:space-between;gap:16px;font-size:14.5px;line-height:1.55;padding:10px 0;border-bottom:1px solid var(--line)}
+.award-list li{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:13.5px;line-height:1.45;padding:5px 0;border-bottom:1px solid #f1f3f5}
 .award-list li:last-child{border:0}
-.award-list time{font:11px/1.7 'Ubuntu Mono',monospace;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.award-list time{font:10.5px/1.5 'Ubuntu Mono',monospace;color:var(--muted);white-space:nowrap;flex-shrink:0}
 
-.service-label{font-size:14px;font-weight:500;color:var(--muted)}
-.reviewer-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.reviewer-list span{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink-2)}
+.service-row{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.service-label{font:500 11px/1.3 'Ubuntu Mono',monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0}
+.reviewer-list{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.reviewer-list span{font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink-2)}
 
 .personal-interests{margin-bottom:0}
-.interest-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.interest-list li{display:flex;align-items:center;gap:12px}
-.interest-icon{width:34px;height:34px;flex:0 0 34px}
-.interest-map{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:3px}
-.interest-list p{margin:0;font-size:14.5px;line-height:1.55}
-.interest-list strong{display:block;color:var(--ink)}
+.interest-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.interest-list li{display:flex;align-items:center;gap:9px}
+.interest-icon{width:24px;height:24px;flex:0 0 24px}
+.interest-map{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:2px}
+.interest-list p{margin:0;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+.interest-list strong{display:inline;color:var(--ink)}
 
 .projects-expanded .project{padding:26px 0 32px;border-bottom:1px solid var(--line)}
 .project-cover{display:block;background:#f6f8fa;padding:14px;border:1px solid var(--line);border-radius:8px;margin-bottom:16px}
@@ -222,15 +242,17 @@ section{margin-bottom:46px;scroll-margin-top:0}
   .section-nav a{font-size:12px;padding:3px 9px}
   section{margin-bottom:36px}
   .paper-row{padding:10px 6px;margin:0 -6px}
+  .paper-pinned{grid-template-columns:1fr;gap:10px;padding:11px 12px;margin:0 0 8px}
+  .pinned-thumb img{height:120px}
   .paper-row::after{left:6px;right:6px}
   .paper-head{flex-direction:column;align-items:flex-start;gap:4px}
   .paper-head .venue{transform:none}
   .paper-head h3{font-size:15px}
-  .section-top h2{font-size:18.5px}
+  .section-top h2{font-size:18px}
   .section-top>a{font-size:13px}
   .collaboration{padding:11px 14px;font-size:14px}
-  .news-list{font-size:14.5px}
-  .news-list li{grid-template-columns:62px minmax(0,1fr);gap:10px}
+  .news-list{font-size:13.5px}
+  .news-list li{grid-template-columns:58px minmax(0,1fr);gap:10px}
   .site-footer{padding:20px;gap:12px;flex-wrap:wrap;margin-top:40px}
 }
 @media(max-width:450px){
@@ -240,11 +262,10 @@ section{margin-bottom:46px;scroll-margin-top:0}
   .portrait{width:70px}
   .profile h1{font-size:20px}
   .profile-role{font-size:13px}
-  .institution-logo,.institution-logo img{width:38px;height:38px}
-  .education-item{grid-template-columns:38px minmax(0,1fr);gap:12px}
-  .education-dates{display:block;margin:3px 0}
-  .award-list li{flex-wrap:wrap;gap:2px 12px;font-size:14px}
-  .award-list time{font-size:10.5px}
+  .institution-logo,.institution-logo img{width:26px;height:26px}
+  .education-item{grid-template-columns:26px minmax(0,1fr);gap:10px}
+  .award-list li{flex-wrap:wrap;gap:2px 12px;font-size:13px}
+  .award-list time{font-size:10px}
   .project-cover img{height:150px}
   .project-cover{padding:10px}
 }
