@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-180 -90 360 180">
+  <title>Recorded visitor regions on December 6, 2026</title>
+  <!-- One representative point per region reported by the jweihegio visitor map. -->
+  <g fill="#376389" stroke="#fff" stroke-width="1">
+    <circle cx="14.5" cy="-47.5" r="3.3"><title>Austria</title></circle>
+    <circle cx="104" cy="-35" r="3.3"><title>Mainland China</title></circle>
+    <circle cx="114.2" cy="-22.3" r="3.3"><title>Hong Kong</title></circle>
+    <circle cx="138" cy="-37" r="3.3"><title>Japan</title></circle>
+    <circle cx="103.8" cy="-1.4" r="3.3"><title>Singapore</title></circle>
+    <circle cx="-98" cy="-39" r="3.3"><title>United States</title></circle>
+  </g>
+</svg>
