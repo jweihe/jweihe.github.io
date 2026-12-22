@@ -27,7 +27,8 @@ nav a{color:var(--muted)}
 .portrait{width:104px;height:auto;aspect-ratio:3/4;object-fit:contain;border-radius:8px;margin-bottom:15px;box-shadow:var(--shadow)}
 .profile-role{font-size:14px;line-height:1.5;margin-bottom:10px}
 .profile-role a{color:inherit}
-.profile-topic{font-size:13.5px;color:var(--muted);line-height:1.65;margin-bottom:0}
+.profile-topic{font-size:13.5px;font-size-adjust:.42;color:var(--muted);line-height:1.65;margin-bottom:0}
+.profile-topic abbr{text-decoration:none}
 .social{display:flex;gap:9px;margin-top:15px}
 .social a{display:flex;align-items:center;justify-content:center;width:29px;height:29px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink-2);transition:transform .18s}
 .social a:hover{color:var(--accent);background:var(--accent-soft);transform:translateY(-1.5px)}
@@ -218,6 +219,7 @@ section{margin-bottom:36px;scroll-margin-top:0}
   .sidebar-philosophy,.visitor-card{max-width:172px}
 }
 @media(max-width:960px) and (min-width:721px){
+  .profile-topic{font-size:12.5px}
   .visitor-map-widget>span{transform:scale(.782);transform-origin:top left;max-width:none}
 }
 @media(max-width:720px){
