@@ -22,12 +22,12 @@ nav{display:flex;gap:26px;font-size:14.5px}
 nav a{color:var(--muted)}
 .site-header nav a[aria-current=page]{color:var(--accent);text-decoration:underline;text-underline-offset:7px}
 
-.layout{max-width:920px;margin:48px auto 0;padding:0 28px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px}
+.layout{max-width:920px;margin:48px auto 0;padding:0 28px;display:grid;grid-template-columns:184px minmax(0,1fr);gap:64px}
 .profile{align-self:start;position:sticky;top:86px}
 .portrait{width:104px;height:auto;aspect-ratio:3/4;object-fit:contain;border-radius:8px;margin-bottom:15px;box-shadow:var(--shadow)}
 .profile-role{font-size:14px;line-height:1.5;margin-bottom:10px}
 .profile-role a{color:inherit}
-.profile-topic{font-size:13.5px;font-size-adjust:.42;color:var(--muted);line-height:1.65;margin-bottom:0}
+.profile-topic{font-size:13.5px;color:var(--muted);line-height:1.65;margin-bottom:0}
 .profile-topic abbr{text-decoration:none}
 .social{display:flex;gap:9px;margin-top:15px}
 .social a{display:flex;align-items:center;justify-content:center;width:29px;height:29px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink-2);transition:transform .18s}
@@ -214,12 +214,11 @@ section{margin-bottom:36px;scroll-margin-top:0}
   .visitor-map-widget>span{transform:scale(.836);transform-origin:top left;max-width:none}
 }
 @media(max-width:960px){
-  .layout{gap:24px;grid-template-columns:188px minmax(0,1fr)}
+  .layout{gap:40px;grid-template-columns:172px minmax(0,1fr)}
   .portrait{width:96px}
   .sidebar-philosophy,.visitor-card{max-width:172px}
 }
 @media(max-width:960px) and (min-width:721px){
-  .profile-topic{font-size:12.5px}
   .visitor-map-widget>span{transform:scale(.782);transform-origin:top left;max-width:none}
 }
 @media(max-width:720px){
