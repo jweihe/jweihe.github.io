@@ -59,7 +59,6 @@ section{margin-bottom:36px;scroll-margin-top:0}
 .news-list time{font:10.5px/1.6 'Ubuntu Mono',monospace;color:var(--muted);padding-top:2px}
 .news-list p{margin:0}
 .news-list strong{font-weight:600}
-.news-tag{display:inline-block;font:9.5px/1.4 'Ubuntu Mono',monospace;color:var(--accent);background:var(--accent-soft);padding:1.5px 5px;border-radius:3px;margin-right:6px;vertical-align:1px}
 .earlier-news{margin-top:18px}
 .earlier-news summary{cursor:pointer;font-size:13.5px;color:var(--muted)}
 .earlier-news[open] summary{margin-bottom:12px}
